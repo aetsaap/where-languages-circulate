@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ff6b35">
+<title>Where Languages Circulate — a living collage</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Space+Grotesk:wght@400;500;600;700&family=Syne:wght@500;600;700;800&display=swap');
+:root{
+ --orange:#ff6338;--blue:#3155e7;--pink:#f4a8c6;--yellow:#f6d84a;--green:#b7df62;
+ --ink:#171717;--cream:#fff8e9;--paper:#f8f0df;--white:#fffdf7;
+ --mono:'DM Mono',monospace;--sans:'Space Grotesk',sans-serif;--display:'Syne',sans-serif;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--sans);overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;z-index:20;opacity:.14;background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='.22'/%3E%3C/svg%3E")}
+button{font:inherit;cursor:pointer}
+a{color:inherit}
+.topbar{display:flex;justify-content:space-between;align-items:center;padding:18px 4vw;border-bottom:2px solid var(--ink);font:11px var(--mono);text-transform:uppercase;letter-spacing:.08em}
+.logo{display:flex;gap:10px;align-items:center;font-weight:500}
+.logo-mark{width:24px;height:24px;background:var(--orange);border:2px solid var(--ink);border-radius:50%;display:inline-block;box-shadow:4px 3px 0 var(--ink);animation:spin 12s linear infinite}
+.top-actions{display:flex;align-items:center;gap:12px}
+.lang{border:2px solid var(--ink);background:var(--yellow);padding:7px 12px;border-radius:30px;font:11px var(--mono);box-shadow:3px 3px 0 var(--ink)}
+.hero{min-height:680px;padding:7vw 7vw 5vw;position:relative;overflow:hidden;border-bottom:2px solid var(--ink);background:var(--orange)}
+.hero-kicker{font:12px var(--mono);text-transform:uppercase;letter-spacing:.12em;position:relative;z-index:2}
+h1{font:800 clamp(4rem,11.5vw,10.8rem)/.82 var(--display);letter-spacing:-.09em;text-transform:uppercase;max-width:1000px;margin:35px 0 25px;position:relative;z-index:2}
+h1 .outline{-webkit-text-stroke:2px var(--ink);color:transparent}
+.hero-bottom{display:flex;justify-content:space-between;align-items:end;gap:30px;position:relative;z-index:2}
+.hero-copy{font-size:clamp(1rem,1.7vw,1.35rem);max-width:430px;line-height:1.3;font-weight:500}
+.stamp{background:var(--yellow);border:2px solid var(--ink);width:138px;height:138px;border-radius:50%;display:grid;place-items:center;text-align:center;font:12px/1.2 var(--mono);transform:rotate(11deg);box-shadow:6px 6px 0 var(--ink);animation:wobble 4s ease-in-out infinite}
+.float-word{position:absolute;font:800 clamp(1.2rem,3vw,3rem) var(--display);text-transform:uppercase;pointer-events:none;z-index:1;mix-blend-mode:multiply}
+.fw1{right:8%;top:13%;color:var(--blue);transform:rotate(12deg);animation:drift 7s ease-in-out infinite}
+.fw2{right:22%;bottom:23%;color:var(--pink);transform:rotate(-12deg);animation:drift 9s ease-in-out infinite reverse}
+.fw3{left:48%;top:13%;color:var(--yellow);font-size:clamp(2rem,5vw,5rem);animation:bob 5s ease-in-out infinite}
+.scribble{position:absolute;width:180px;height:110px;right:8%;bottom:7%;border:5px solid var(--blue);border-left-color:transparent;border-radius:50%;transform:rotate(-25deg);animation:spin 18s linear infinite}
+.star{position:absolute;font-size:48px;animation:spin 16s linear infinite}
+.star.s1{left:4%;bottom:16%;color:var(--yellow)}.star.s2{right:5%;top:45%;color:var(--pink);animation-direction:reverse}
+.marquee{background:var(--blue);color:var(--white);overflow:hidden;white-space:nowrap;border-bottom:2px solid var(--ink);padding:12px 0;font:700 17px var(--display);text-transform:uppercase}
+.marquee-track{display:inline-block;animation:marquee 28s linear infinite}
+.marquee span{padding:0 24px}.marquee b{color:var(--yellow)}
+.section{padding:90px 7vw;border-bottom:2px solid var(--ink);position:relative}
+.section-tag{font:11px var(--mono);text-transform:uppercase;letter-spacing:.14em;margin-bottom:16px}
+.section-title{font:800 clamp(2.8rem,7vw,6.6rem)/.9 var(--display);letter-spacing:-.07em;text-transform:uppercase;margin:0 0 24px;max-width:850px}
+.section-intro{font-size:1.15rem;max-width:560px;line-height:1.45}
+.map-section{background:var(--yellow)}
+.map-layout{display:grid;grid-template-columns:1.2fr .8fr;gap:35px;align-items:center;margin-top:40px}
+.map-stage{height:440px;position:relative;background:#e9eddb;border:2px solid var(--ink);border-radius:48% 52% 44% 56% / 45% 44% 56% 55%;overflow:hidden;box-shadow:9px 9px 0 var(--ink);transform:rotate(-2deg)}
+.map-stage:before{content:"";position:absolute;inset:8%;border:2px dashed #7a9a72;border-radius:50%;transform:rotate(25deg)}
+.map-stage:after{content:"";position:absolute;inset:20% 3%;border:2px dashed #7a9a72;border-radius:50%;transform:rotate(-35deg)}
+.continent{position:absolute;background:#b5d6a3;border:2px solid #557c60;filter:drop-shadow(3px 3px 0 #557c6030)}
+.c1{width:24%;height:36%;left:19%;top:15%;border-radius:63% 37% 52% 48% / 34% 45% 55% 66%;transform:rotate(24deg)}
+.c2{width:14%;height:34%;left:35%;top:47%;border-radius:55% 45% 68% 32% / 30% 30% 70% 70%;transform:rotate(-15deg)}
+.c3{width:31%;height:24%;right:12%;top:20%;border-radius:49% 51% 36% 64% / 54% 39% 61% 46%;transform:rotate(-12deg)}
+.c4{width:20%;height:22%;right:11%;bottom:18%;border-radius:55% 45% 40% 60%;transform:rotate(18deg)}
+.route{position:absolute;height:3px;background:var(--orange);transform-origin:left center;z-index:3;border-top:2px dashed var(--ink);animation:routePulse 2.5s ease-in-out infinite}
+.r1{width:38%;left:27%;top:38%;transform:rotate(22deg)}.r2{width:36%;left:39%;top:57%;transform:rotate(-32deg)}.r3{width:31%;left:49%;top:43%;transform:rotate(43deg)}
+.pin{position:absolute;z-index:5;width:24px;height:24px;border:2px solid var(--ink);border-radius:50% 50% 50% 0;background:var(--pink);transform:rotate(-45deg);box-shadow:3px 3px 0 var(--ink);transition:transform .25s}
+.pin:hover,.pin.active{transform:rotate(-45deg) scale(1.35);background:var(--orange)}
+.p1{left:25%;top:34%}.p2{left:44%;top:53%;background:var(--blue)}.p3{right:22%;top:37%;background:var(--green)}
+.map-note{position:absolute;bottom:7%;left:7%;font:10px var(--mono);background:var(--white);padding:7px 9px;border:1px solid var(--ink);z-index:6}
+.map-controls{display:flex;flex-direction:column;gap:12px}
+.place-btn{background:var(--white);border:2px solid var(--ink);padding:17px 18px;text-align:left;box-shadow:4px 4px 0 var(--ink);transition:transform .2s,box-shadow .2s;position:relative}
+.place-btn:hover,.place-btn.active{transform:translate(-3px,-3px);box-shadow:7px 7px 0 var(--ink);background:var(--pink)}
+.place-btn strong{display:block;font:700 23px var(--display);text-transform:uppercase}
+.place-btn small{font:11px var(--mono);color:#555}
+.story{margin-top:12px;background:var(--blue);color:white;padding:23px;border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);min-height:170px;transform:rotate(1deg)}
+.story h3{font:700 23px var(--display);margin:0 0 10px;text-transform:uppercase}
+.story p{margin:0;line-height:1.45}
+.story .prompt{font:11px var(--mono);color:var(--yellow);margin-top:16px}
+.activity{background:var(--pink)}
+.activity-grid{display:grid;grid-template-columns:1fr 1fr;gap:45px;margin-top:40px;align-items:start}
+.action-list{display:grid;gap:13px}
+.action-card{padding:19px;background:var(--white);border:2px solid var(--ink);box-shadow:5px 5px 0 var(--ink);display:flex;justify-content:space-between;align-items:center;gap:15px;text-align:left;transition:.2s}
+.action-card:hover{transform:rotate(-1deg) translateY(-3px);background:var(--green)}
+.action-card.chosen{background:var(--green);transform:translate(3px,3px);box-shadow:2px 2px 0 var(--ink)}
+.action-card strong{font:700 20px var(--display);display:block;text-transform:uppercase}
+.action-card small{font:11px var(--mono);display:block;margin-top:5px}
+.plus{font:30px var(--display)}
+.meter-card{background:var(--blue);color:white;border:2px solid var(--ink);padding:30px;box-shadow:8px 8px 0 var(--ink);position:sticky;top:20px;overflow:hidden}
+.meter-card:after{content:"✳";position:absolute;font-size:180px;color:#ffffff12;right:-20px;bottom:-70px;animation:spin 35s linear infinite}
+.meter-label{font:11px var(--mono);color:var(--yellow);text-transform:uppercase}
+.score{font:800 6rem/.9 var(--display);letter-spacing:-.08em;margin:18px 0}
+.score small{font:15px var(--mono);letter-spacing:0}
+.bar{height:16px;background:#ffffff40;border:1px solid white;margin:20px 0;position:relative}
+.bar-fill{height:100%;width:50%;background:var(--yellow);transition:width .65s cubic-bezier(.2,.8,.2,1);position:relative}
+.bar-fill:after{content:"";position:absolute;right:-5px;top:-5px;width:10px;height:24px;background:var(--orange);border:1px solid var(--ink)}
+.meter-feedback{max-width:330px;position:relative;z-index:2}
+.reset{margin-top:22px;background:var(--yellow);border:2px solid var(--ink);padding:9px 13px;box-shadow:3px 3px 0 var(--ink);font:11px var(--mono);text-transform:uppercase}
+.word-cloud{background:var(--green);padding:90px 7vw;position:relative;overflow:hidden;min-height:430px}
+.word-cloud h2{font:800 clamp(3rem,8vw,7rem)/.85 var(--display);letter-spacing:-.08em;text-transform:uppercase;max-width:680px;margin:0;position:relative;z-index:2}
+.word{position:absolute;font:800 clamp(1.2rem,3vw,2.5rem) var(--display);text-transform:uppercase;animation:floaty 6s ease-in-out infinite}
+.w1{top:12%;right:12%;color:var(--blue);transform:rotate(12deg)}.w2{top:48%;right:8%;color:var(--orange);animation-delay:-2s}.w3{bottom:10%;left:45%;color:var(--pink);animation-delay:-4s}.w4{top:20%;left:7%;color:var(--orange);font-size:2.5rem}
+.bubble{position:absolute;border:2px solid var(--ink);border-radius:50%;animation:bob 4s ease-in-out infinite}
+.b1{width:58px;height:58px;right:34%;bottom:16%;background:var(--yellow)}.b2{width:25px;height:25px;right:6%;top:22%;background:var(--pink);animation-delay:-1s}.b3{width:38px;height:38px;left:36%;top:10%;background:var(--blue);animation-delay:-2s}
+footer{background:var(--ink);color:var(--cream);padding:26px 7vw;display:flex;justify-content:space-between;gap:20px;font:11px var(--mono);text-transform:uppercase}
+.reveal{opacity:0;transform:translateY(35px);transition:opacity .7s ease,transform .7s cubic-bezier(.2,.8,.2,1)}
+.reveal.visible{opacity:1;transform:translateY(0)}
+@keyframes marquee{to{transform:translateX(-50%)}}
+@keyframes spin{to{transform:rotate(360deg)}}
+@keyframes drift{0%,100%{translate:0 0}50%{translate:12px -18px}}
+@keyframes bob{0%,100%{translate:0 0}50%{translate:0 -16px}}
+@keyframes wobble{0%,100%{rotate:8deg}50%{rotate:15deg}}
+@keyframes floaty{0%,100%{translate:0 0;rotate:-5deg}50%{translate:0 -20px;rotate:5deg}}
+@keyframes routePulse{0%,100%{opacity:.55}50%{opacity:1}}
+@media(max-width:800px){
+ .hero{min-height:620px;padding:70px 7vw 45px}h1{font-size:clamp(3.5rem,17vw,7rem)}
+ .hero-bottom{align-items:start}.stamp{width:100px;height:100px;font-size:9px;flex-shrink:0}
+ .map-layout,.activity-grid{grid-template-columns:1fr}.map-stage{height:340px}.meter-card{position:relative;top:auto}
+ .section{padding:65px 7vw}.topbar{padding:14px 5vw}.scribble{right:-20px}
+ footer{flex-direction:column}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation-duration:.01ms!important;animation-iteration-count:1!important;scroll-behavior:auto!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="topbar">
+ <div class="logo"><span class="logo-mark"></span><span>FIELD NOTES / LANGUAGE IN MOTION</span></div>
+ <div class="top-actions"><span id="edition">AN INTERACTIVE EXPLORABLE</span><button class="lang" id="langToggle">PT / EN</button></div>
+</header>
+
+<main>
+<section class="hero">
+ <div class="hero-kicker" data-en="A little atlas of voices, places & belonging" data-pt="Um pequeno atlas de vozes, territórios e pertencimento">A little atlas of voices, places & belonging</div>
+ <div class="float-word fw1">parole</div><div class="float-word fw2">palavra</div><div class="float-word fw3">言葉</div>
+ <div class="star s1">✳</div><div class="star s2">✳</div><div class="scribble"></div>
+ <h1><span data-en="Where" data-pt="Por onde">Where</span><br><span class="outline" data-en="Languages" data-pt="as línguas">Languages</span><br><span data-en="Circulate" data-pt="circulam">Circulate</span></h1>
+ <div class="hero-bottom">
+  <p class="hero-copy" data-en="A language is never still. It moves in a song, crosses a border, lives in a family story, changes a city. Follow a few of its routes." data-pt="Uma língua nunca fica parada. Ela viaja numa canção, cruza fronteiras, mora numa história de família, transforma uma cidade. Siga alguns de seus caminhos.">A language is never still. It moves in a song, crosses a border, lives in a family story, changes a city. Follow a few of its routes.</p>
+  <div class="stamp" data-en="CLICK AROUND<br>GET LOST<br>FIND A VOICE" data-pt="EXPLORE<br>SE PERCA<br>ACHE UMA VOZ">CLICK AROUND<br>GET LOST<br>FIND A VOICE</div>
+ </div>
+</section>
+<div class="marquee"><div class="marquee-track"><span>LANGUAGE IS A PLACE TO MEET <b>✳</b></span><span>LA LANGUE EST UN VOYAGE <b>✳</b></span><span>LÍNGUA É MOVIMENTO <b>✳</b></span><span>LANGUAGE IS A PLACE TO MEET <b>✳</b></span><span>LA LANGUE EST UN VOYAGE <b>✳</b></span><span>LÍNGUA É MOVIMENTO <b>✳</b></span></div></div>
+
+<section class="section map-section">
+ <div class="reveal">
+  <div class="section-tag">01 / <span data-en="Follow a route" data-pt="Siga uma rota">Follow a route</span></div>
+  <h2 class="section-title" data-en="A map is never the whole story." data-pt="Um mapa nunca conta a história inteira.">A map is never the whole story.</h2>
+  <p class="section-intro" data-en="Pick a pin. Open a small window into the lives of languages — and the people who keep them moving." data-pt="Escolha um ponto. Abra uma pequena janela para a vida das línguas — e para as pessoas que as mantêm em movimento.">Pick a pin. Open a small window into the lives of languages — and the people who keep them moving.</p>
+ </div>
+ <div class="map-layout reveal">
+  <div class="map-stage" aria-label="Illustrated map with clickable language routes">
+   <div class="continent c1"></div><div class="continent c2"></div><div class="continent c3"></div><div class="continent c4"></div>
+   <div class="route r1"></div><div class="route r2"></div><div class="route r3"></div>
+   <button class="pin p1 active" data-place="brazil" aria-label="Brazil"></button>
+   <button class="pin p2" data-place="nice" aria-label="Nice"></button>
+   <button class="pin p3" data-place="routes" aria-label="Across borders"></button>
+   <div class="map-note" data-en="NOT TO SCALE / DRAWN FROM CURIOSITY" data-pt="SEM ESCALA / DESENHADO COM CURIOSIDADE">NOT TO SCALE / DRAWN FROM CURIOSITY</div>
+  </div>
+  <div class="map-controls">
+   <button class="place-btn active" data-place="brazil"><strong>01 — Brasil</strong><small data-en="Indigenous languages / Portuguese" data-pt="Línguas indígenas / português">Indigenous languages / Portuguese</small></button>
+   <button class="place-btn" data-place="nice"><strong>02 — Nissa</strong><small data-en="Niçard / French / migration" data-pt="Nissart / francês / migração">Niçard / French / migration</small></button>
+   <button class="place-btn" data-place="routes"><strong>03 — On the move</strong><small data-en="Migration / multilingual lives" data-pt="Migração / vidas multilíngues">Migration / multilingual lives</small></button>
+   <article class="story" id="story" aria-live="polite">
+    <h3 data-en="Many voices, one territory" data-pt="Muitas vozes, um território">Many voices, one territory</h3>
+    <p data-en="Portuguese is Brazil's official language, but hundreds of Indigenous languages are also spoken across the country. Each one carries knowledge, memory and ways of seeing the world." data-pt="O português é a língua oficial do Brasil, mas centenas de línguas indígenas também são faladas pelo país. Cada uma carrega conhecimentos, memórias e formas de compreender o mundo.">Portuguese is Brazil's official language, but hundreds of Indigenous languages are also spoken across the country. Each one carries knowledge, memory and ways of seeing the world.</p>
+    <div class="prompt" data-en="LOOK CLOSER → WHO GETS TO BE HEARD?" data-pt="OLHE DE PERTO → QUEM PODE SER OUVIDO?">LOOK CLOSER → WHO GETS TO BE HEARD?</div>
+   </article>
+  </div>
+ </div>
+</section>
+
+<section class="section activity">
+ <div class="reveal">
+  <div class="section-tag">02 / <span data-en="Make something happen" data-pt="Faça algo acontecer">Make something happen</span></div>
+  <h2 class="section-title" data-en="Give a language somewhere to go." data-pt="Dê a uma língua um lugar para circular.">Give a language somewhere to go.</h2>
+  <p class="section-intro" data-en="Imagine your community is making room for a language that is often overlooked. What would you do first?" data-pt="Imagine que sua comunidade está abrindo espaço para uma língua que costuma ser deixada de lado. O que você faria primeiro?">Imagine your community is making room for a language that is often overlooked. What would you do first?</p>
+ </div>
+ <div class="activity-grid reveal">
+  <div class="action-list" id="actions">
+   <button class="action-card" data-points="18"><span><strong data-en="Put it on the walls" data-pt="Leve a língua para as paredes">Put it on the walls</strong><small data-en="Bilingual signs, posters, street art" data-pt="Placas bilíngues, cartazes, arte urbana">Bilingual signs, posters, street art</small></span><span class="plus">↗</span></button>
+   <button class="action-card" data-points="22"><span><strong data-en="Record a memory" data-pt="Registre uma memória">Record a memory</strong><small data-en="Collect stories and words from elders" data-pt="Reúna histórias e palavras de pessoas mais velhas">Collect stories and words from elders</small></span><span class="plus">↗</span></button>
+   <button class="action-card" data-points="15"><span><strong data-en="Make a meeting place" data-pt="Crie um ponto de encontro">Make a meeting place</strong><small data-en="A club, a workshop, a conversation circle" data-pt="Um clube, uma oficina, uma roda de conversa">A club, a workshop, a conversation circle</small></span><span class="plus">↗</span></button>
+   <button class="action-card" data-points="12"><span><strong data-en="Let kids play with it" data-pt="Deixe as crianças brincarem">Let kids play with it</strong><small data-en="Games, songs, comics and stories" data-pt="Jogos, canções, quadrinhos e histórias">Games, songs, comics and stories</small></span><span class="plus">↗</span></button>
+  </div>
+  <div class="meter-card">
+   <div class="meter-label" data-en="YOUR COMMUNITY / VISIBILITY METER" data-pt="SUA COMUNIDADE / MEDIDOR DE VISIBILIDADE">YOUR COMMUNITY / VISIBILITY METER</div>
+   <div class="score"><span id="score">50</span><small> / 100</small></div>
+   <div class="bar"><div class="bar-fill" id="fill"></div></div>
+   <p class="meter-feedback" id="feedback" data-en="A few voices are being heard. There is more room to make." data-pt="Algumas vozes estão sendo ouvidas. Ainda há muito espaço para criar.">A few voices are being heard. There is more room to make.</p>
+   <button class="reset" id="reset" data-en="↺ Start over" data-pt="↺ Recomeçar">↺ Start over</button>
+   <p style="font:10px var(--mono);opacity:.7;margin-top:24px" data-en="A playful metaphor — not a scientific measurement." data-pt="Uma metáfora lúdica — não é uma medida científica.">A playful metaphor — not a scientific measurement.</p>
+  </div>
+ </div>
+</section>
+
+<section class="word-cloud">
+ <div class="section-tag">03 / <span data-en="Take it with you" data-pt="Leve com você">Take it with you</span></div>
+ <h2 data-en="Every voice<br>leaves a trace." data-pt="Toda voz<br>deixa um rastro.">Every voice<br>leaves a trace.</h2>
+ <span class="word w1">memória</span><span class="word w2">belonging</span><span class="word w3">voix</span><span class="word w4">✳</span>
+ <i class="bubble b1"></i><i class="bubble b2"></i><i class="bubble b3"></i>
+</section>
+</main>
+<footer><span>WHERE LANGUAGES CIRCULATE ✳</span><span data-en="An explorable about language, territory & belonging." data-pt="Um explorável sobre língua, território e pertencimento.">An explorable about language, territory & belonging.</span><span>MADE TO BE EXPLORED</span></footer>
+
+<script>
+let lang='en';
+const toggle=document.getElementById('langToggle');
+toggle.addEventListener('click',()=>{
+ lang=lang==='en'?'pt':'en';document.documentElement.lang=lang;
+ document.querySelectorAll('[data-en]').forEach(el=>{el.innerHTML=el.dataset[lang]});
+ toggle.textContent=lang==='en'?'PT / EN':'EN / PT';
+ const current=document.querySelector('.place-btn.active');if(current)showPlace(current.dataset.place);
+ updateMeter();
+});
+const places={
+ brazil:{
+  en:["Many voices, one territory","Portuguese is Brazil's official language, but hundreds of Indigenous languages are also spoken across the country. Each one carries knowledge, memory and ways of seeing the world.","LOOK CLOSER → WHO GETS TO BE HEARD?"],
+  pt:["Muitas vozes, um território","O português é a língua oficial do Brasil, mas centenas de línguas indígenas também são faladas pelo país. Cada uma carrega conhecimentos, memórias e formas de compreender o mundo.","OLHE DE PERTO → QUEM PODE SER OUVIDO?"]
+ },
+ nice:{
+  en:["A city with more than one voice","In Nice, French shares space with Niçard (Nissart), a regional language tied to local history and identity. Migration adds new routes and new sounds to the city.","LISTEN AGAIN → WHAT DOES A PLACE SOUND LIKE?"],
+  pt:["Uma cidade com mais de uma voz","Em Nice, o francês divide espaço com o nissart, língua regional ligada à história e à identidade locais. A migração acrescenta novos caminhos e sons à cidade.","OUÇA DE NOVO → QUAL É O SOM DE UM LUGAR?"]
+ },
+ routes:{
+  en:["Languages travel with people","A language crosses borders in family conversations, music, recipes, messages and memories. People do not simply carry words: they reshape them as they move.","FOLLOW THE ROUTE → WHAT TRAVELS WITH YOU?"],
+  pt:["As línguas viajam com as pessoas","Uma língua cruza fronteiras em conversas familiares, músicas, receitas, mensagens e memórias. As pessoas não carregam apenas palavras: elas também as transformam pelo caminho.","SIGA A ROTA → O QUE VIAJA COM VOCÊ?"]
+ }
+};
+function showPlace(key){
+ const d=places[key][lang],story=document.getElementById('story');
+ story.innerHTML=`<h3>${d[0]}</h3><p>${d[1]}</p><div class="prompt">${d[2]}</div>`;
+ document.querySelectorAll('[data-place]').forEach(el=>el.classList.toggle('active',el.dataset.place===key));
+}
+document.querySelectorAll('[data-place]').forEach(el=>el.addEventListener('click',()=>showPlace(el.dataset.place)));
+let score=50;
+const scoreEl=document.getElementById('score'),fill=document.getElementById('fill'),feedback=document.getElementById('feedback');
+function updateMeter(){
+ scoreEl.textContent=score;fill.style.width=score+'%';
+ const messages=lang==='en'
+ ?["A few voices are being heard. There is more room to make.","Nice! More people have a chance to see, hear and use this language.","Look at that! Your community is making real space for this language."]
+ :["Algumas vozes estão sendo ouvidas. Ainda há muito espaço para criar.","Muito bem! Mais pessoas podem ver, ouvir e usar essa língua.","Olha só! Sua comunidade está abrindo espaço de verdade para essa língua."];
+ feedback.textContent=score<65?messages[0]:score<90?messages[1]:messages[2];
+}
+document.querySelectorAll('.action-card').forEach(btn=>btn.addEventListener('click',()=>{
+ if(btn.classList.contains('chosen'))return;
+ btn.classList.add('chosen');score=Math.min(100,score+Number(btn.dataset.points));updateMeter();
+}));
+document.getElementById('reset').addEventListener('click',()=>{
+ score=50;document.querySelectorAll('.action-card').forEach(b=>b.classList.remove('chosen'));updateMeter();
+});
+const observer=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('visible');observer.unobserve(entry.target)}}),{threshold:.12});
+document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+</html>
